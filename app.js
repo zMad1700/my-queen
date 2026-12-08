@@ -1018,11 +1018,20 @@ function showEndingFinaleCard() {
   dom.endingFinaleCard.hidden = false;
   burstEngine.spawnRain(50);
   if (hasGSAP) {
+    gsap.to("#ending-ui", { opacity: 0, duration: 0.45, ease: "power2.out" });
     gsap.fromTo(
       dom.endingFinaleCard,
-      { opacity: 0, scale: 0.94 },
-      { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" }
+      { opacity: 0 },
+      { opacity: 1, duration: 0.65, ease: "power2.out" }
     );
+    gsap.fromTo(
+      ".ending-finale-inner",
+      { opacity: 0, y: 20, scale: 0.94 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.7, delay: 0.1, ease: "back.out(1.4)" }
+    );
+  } else {
+    const endingUi = document.getElementById("ending-ui");
+    if (endingUi) endingUi.style.opacity = "0";
   }
 }
 

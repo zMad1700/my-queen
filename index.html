@@ -722,16 +722,6 @@
         <!-- Foreground Silhouette Meadow Grass & Drifting Sunset Petals -->
         <g id="ending-petals" fill="#ffb3c6" opacity="0.85"></g>
       </svg>
-
-      <!-- Post-10s Storybook Finale Card Overlay -->
-      <div id="ending-finale-card" class="ending-finale-card" hidden>
-        <div class="card-ornament" aria-hidden="true">✦ ♛ ✦</div>
-        <p class="eyebrow" style="color: #ffd98e;">Happily Ever After</p>
-        <h2 class="serif-heading" style="color: #fff6f8;">Our Forever Begins Now ♡</h2>
-        <p class="soft-copy" style="color: rgba(255, 226, 236, 0.88);">
-          Thank you for saying YES, My Queen. No matter where the road leads, I’ll always ride right beside you.
-        </p>
-      </div>
     </div>
 
     <!-- Ending 10s Progress UI -->
@@ -749,6 +739,18 @@
           <span id="ending-percent">0%</span>
           <span id="ending-timer">10s</span>
         </div>
+      </div>
+    </div>
+
+    <!-- Post-10s Storybook Finale Card Overlay (full-screen so never clipped on mobile) -->
+    <div id="ending-finale-card" class="ending-finale-card" hidden>
+      <div class="ending-finale-inner">
+        <div class="card-ornament" aria-hidden="true">✦ ♛ ✦</div>
+        <p class="eyebrow" style="color: #ffd98e;">Happily Ever After</p>
+        <h2 class="serif-heading" style="color: #fff6f8;">Our Forever Begins Now ♡</h2>
+        <p class="soft-copy" style="color: rgba(255, 226, 236, 0.9);">
+          Thank you for saying YES, My Queen. No matter where the road leads, I’ll always ride right beside you.
+        </p>
       </div>
     </div>
   </section>
