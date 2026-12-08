@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24101e">
+  <title>My Queen ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Full-page Canvas for Hearts, Flowers & Petals Burst -->
+  <canvas id="burst-canvas" aria-hidden="true"></canvas>
+
+  <!-- 10-SECOND ROYAL LOADING SCENE (PLAYS AFTER CLICKING "CLICK ME") -->
+  <section id="loading-screen" class="loading-screen" hidden aria-label="Loading royal greeting">
+    <div class="loading-ambient" aria-hidden="true">
+      <div class="moon-glow"></div>
+      <div class="floating-motes" id="loading-motes"></div>
+    </div>
+
+    <div class="royal-stage">
+      <svg id="royal-svg" viewBox="0 0 1000 540" role="img" aria-label="A knight walks toward his queen and kneels before her">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#140814"/>
+            <stop offset="52%" stop-color="#2e1125"/>
+            <stop offset="100%" stop-color="#4e1d3b"/>
+          </linearGradient>
+          <radialGradient id="windowGlow" cx="50%" cy="38%" r="58%">
+            <stop offset="0%" stop-color="#fff0ca" stop-opacity="0.95"/>
+            <stop offset="35%" stop-color="#f9b5c9" stop-opacity="0.48"/>
+            <stop offset="72%" stop-color="#7c2b52" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#2e1125" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="sunbeamGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="#ffe7b3" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#ff9ab8" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="carpetGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#5e1730"/>
+            <stop offset="48%" stop-color="#9b244a"/>
+            <stop offset="100%" stop-color="#4e1227"/>
+          </linearGradient>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff4cb"/>
+            <stop offset="45%" stop-color="#f4c566"/>
+            <stop offset="100%" stop-color="#b47822"/>
+          </linearGradient>
+          <linearGradient id="throneVelvet" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#92264b"/>
+            <stop offset="100%" stop-color="#481024"/>
+          </linearGradient>
+          <linearGradient id="queenHairGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3c1b29"/>
+            <stop offset="55%" stop-color="#27101c"/>
+            <stop offset="100%" stop-color="#190912"/>
+          </linearGradient>
+          <linearGradient id="queenGown" x1="0.1" y1="0" x2="0.9" y2="1">
+            <stop offset="0%" stop-color="#ffdce7"/>
+            <stop offset="35%" stop-color="#eb82a3"/>
+            <stop offset="78%" stop-color="#be436d"/>
+            <stop offset="100%" stop-color="#7c2043"/>
+          </linearGradient>
+          <linearGradient id="queenGownOverlay" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff5f8" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#d65884" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="queenSkin" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fde0ce"/>
+            <stop offset="100%" stop-color="#efc0a6"/>
+          </linearGradient>
+          <linearGradient id="armorGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f6fbff"/>
+            <stop offset="38%" stop-color="#b4cadc"/>
+            <stop offset="78%" stop-color="#69849e"/>
+            <stop offset="100%" stop-color="#3d5269"/>
+          </linearGradient>
+          <linearGradient id="armorDark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#87a1b8"/>
+            <stop offset="100%" stop-color="#33455a"/>
+          </linearGradient>
+          <linearGradient id="capeGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#eb4b6f"/>
+            <stop offset="55%" stop-color="#ad1e43"/>
+            <stop offset="100%" stop-color="#5d0e24"/>
+          </linearGradient>
+          <linearGradient id="sconceGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff2ba"/>
+            <stop offset="100%" stop-color="#ff9966" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="amberHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffd584" stop-opacity="0.48"/>
+            <stop offset="100%" stop-color="#ffd584" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="roseAura" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff8da8" stop-opacity="0.9"/>
+            <stop offset="50%" stop-color="#ffd584" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#ffd584" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="8"/>
+          </filter>
+          <filter id="glowFilter" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="5" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Royal Chamber Backdrop -->
+        <rect width="1000" height="540" fill="url(#skyGrad)" rx="24"/>
+
+        <!-- Grand Gothic Rose Window & Volumetric Moonlight -->
+        <g opacity="0.95">
+          <path d="M290 455 V195 C290 72 710 72 710 195 V455 Z" fill="url(#windowGlow)"/>
+          <!-- Crescent Moon in Arch -->
+          <path d="M518 145 A28 28 0 1 0 546 177 A22 22 0 1 1 518 145 Z" fill="#fff3cf" opacity="0.72" filter="url(#glowFilter)"/>
+          <!-- Stained Glass Tracery -->
+          <path d="M312 455 V200 C312 96 688 96 688 200 V455" fill="none" stroke="url(#goldGrad)" stroke-opacity="0.32" stroke-width="3"/>
+          <path d="M500 102 V455 M395 140 V455 M605 140 V455" stroke="#f3c76b" stroke-opacity="0.16" stroke-width="2"/>
+          <circle cx="500" cy="184" r="64" fill="none" stroke="#ffd88d" stroke-opacity="0.28" stroke-width="2.5"/>
+          <circle cx="500" cy="184" r="42" fill="none" stroke="#ffd88d" stroke-opacity="0.18" stroke-width="1.5"/>
+          <!-- Diagonal Sun/Moon Beams -->
+          <polygon points="410,120 620,120 790,455 240,455" fill="url(#sunbeamGrad)"/>
+        </g>
+
+        <!-- Marble Columns & Warm Wall Sconces -->
+        <g>
+          <rect x="44" y="20" width="58" height="435" fill="#250f1e"/>
+          <rect x="52" y="20" width="12" height="435" fill="#3b1930" opacity="0.55"/>
+          <rect x="898" y="20" width="58" height="435" fill="#250f1e"/>
+          <rect x="906" y="20" width="12" height="435" fill="#3b1930" opacity="0.55"/>
+          <rect x="36" y="426" width="74" height="29" rx="4" fill="#37162c" stroke="url(#goldGrad)" stroke-opacity="0.3" stroke-width="1.5"/>
+          <rect x="890" y="426" width="74" height="29" rx="4" fill="#37162c" stroke="url(#goldGrad)" stroke-opacity="0.3" stroke-width="1.5"/>
+          <!-- Left & Right Sconce Halos -->
+          <circle cx="73" cy="185" r="56" fill="url(#amberHalo)"/>
+          <path d="M64 198 H82 L78 214 H68 Z" fill="url(#goldGrad)"/>
+          <ellipse cx="73" cy="190" rx="5" ry="9" fill="#fff0b5" filter="url(#glowFilter)"/>
+          <circle cx="927" cy="185" r="56" fill="url(#amberHalo)"/>
+          <path d="M918 198 H936 L932 214 H922 Z" fill="url(#goldGrad)"/>
+          <ellipse cx="927" cy="190" rx="5" ry="9" fill="#fff0b5" filter="url(#glowFilter)"/>
+        </g>
+
+        <!-- Velvet Canopy Drapes in Upper Corners -->
+        <path d="M0 0 H210 Q140 78 48 125 L0 140 Z" fill="#3f1229" opacity="0.88"/>
+        <path d="M0 0 H185 Q125 65 44 108" fill="none" stroke="url(#goldGrad)" stroke-opacity="0.45" stroke-width="2.5"/>
+        <path d="M1000 0 H790 Q860 78 952 125 L1000 140 Z" fill="#3f1229" opacity="0.88"/>
+        <path d="M1000 0 H815 Q875 65 956 108" fill="none" stroke="url(#goldGrad)" stroke-opacity="0.45" stroke-width="2.5"/>
+
+        <!-- Twinkling Stars inside Arch -->
+        <g id="stage-stars" fill="#ffe9ad">
+          <circle cx="420" cy="155" r="2.5" opacity="0.85"/>
+          <circle cx="585" cy="148" r="2.2" opacity="0.8"/>
+          <circle cx="462" cy="124" r="2" opacity="0.7"/>
+          <circle cx="552" cy="182" r="3" opacity="0.9"/>
+          <circle cx="356" cy="212" r="2" opacity="0.65"/>
+          <circle cx="642" cy="208" r="2.4" opacity="0.75"/>
+        </g>
+
+        <!-- Marble Floor & Plush Velvet Carpet Runner -->
+        <rect x="0" y="455" width="1000" height="85" fill="#1b0a16"/>
+        <path d="M96 455 H924 L988 540 H32 Z" fill="url(#carpetGrad)"/>
+        <path d="M114 458 H908" stroke="url(#goldGrad)" stroke-width="3" opacity="0.75"/>
+        <path d="M76 498 H946" stroke="url(#goldGrad)" stroke-width="1.6" opacity="0.32"/>
+        <!-- Scattered Petals on Carpet -->
+        <g fill="#f27d9b" opacity="0.65">
+          <ellipse cx="410" cy="482" rx="6" ry="2.5" transform="rotate(-14 410 482)"/>
+          <ellipse cx="520" cy="495" rx="7" ry="2.8" transform="rotate(18 520 495)"/>
+          <ellipse cx="640" cy="476" rx="5.5" ry="2.2" transform="rotate(-22 640 476)"/>
+          <ellipse cx="355" cy="502" rx="6" ry="2.5" transform="rotate(9 355 502)"/>
+        </g>
+
+        <!-- Ground Shadows -->
+        <ellipse cx="230" cy="462" rx="118" ry="15" fill="#0d040a" opacity="0.7" filter="url(#softBlur)"/>
+        <ellipse id="knight-shadow" cx="760" cy="462" rx="58" ry="11" fill="#0d040a" opacity="0.65" filter="url(#softBlur)"/>
+
+        <!-- ROYAL THRONE & GRACEFUL QUEEN (LEFT, 3/4 PROFILE FACING KNIGHT) -->
+        <g id="queen-throne-group">
+          <!-- Dais Steps -->
+          <rect x="108" y="438" width="246" height="22" rx="6" fill="#3c1228" stroke="url(#goldGrad)" stroke-width="1.6"/>
+          <rect x="128" y="418" width="206" height="22" rx="5" fill="#561938" stroke="url(#goldGrad)" stroke-width="1.6"/>
+
+          <!-- Tall Ornate Royal Throne Backrest (Finial rises cleanly ABOVE crown) -->
+          <path d="M148 418 V182 C148 92 312 92 312 182 V418 Z" fill="url(#throneVelvet)" stroke="url(#goldGrad)" stroke-width="5"/>
+          <path d="M164 412 V188 C164 116 296 116 296 188 V412" fill="none" stroke="#ffe1a8" stroke-opacity="0.38" stroke-width="2"/>
+          <!-- Royal Throne Finial Spire -->
+          <path d="M206 113 L218 85 L230 102 L242 85 L254 113 Z" fill="url(#goldGrad)" stroke="#9a641b" stroke-width="1.2"/>
+          <circle cx="230" cy="95" r="4.5" fill="#ff6b93"/>
+          <!-- Throne Velvet Cushion & Left Armrest -->
+          <rect x="140" y="330" width="26" height="88" rx="9" fill="#6d1d41" stroke="url(#goldGrad)" stroke-width="2.5"/>
+
+          <!-- THE QUEEN (Layered properly: back hair -> skirt -> upper bodice -> arms -> head) -->
+          <g id="queen-character">
+            <!-- Long Flowing Hair Behind Back & Gown -->
+            <path d="M188 192 Q168 242 174 305 Q188 326 218 320 L256 295 Q272 246 254 190 Q240 162 218 164 Q198 166 188 192 Z" fill="url(#queenHairGrad)"/>
+
+            <!-- Sweeping Royal Ballgown Skirt -->
+            <path d="M198 286 Q230 278 260 286 Q298 355 316 426 Q234 446 154 426 Q172 355 198 286 Z" fill="url(#queenGown)"/>
+            <!-- Center Satin Split & Shimmer Folds -->
+            <path d="M214 292 Q232 365 244 432 Q216 436 188 430 Q200 360 214 292 Z" fill="url(#queenGownOverlay)"/>
+            <path d="M162 422 Q236 440 310 422" fill="none" stroke="url(#goldGrad)" stroke-width="3.2"/>
+            <!-- Delicate Gold Sash at Empire Waist -->
+            <path d="M202 282 Q231 294 258 282 L254 295 Q231 306 205 295 Z" fill="url(#goldGrad)"/>
+
+            <!-- Queen Upper Body (Breathing Group) -->
+            <g id="queen-upper">
+              <!-- Back/Left Arm resting gracefully on throne armrest -->
+              <path d="M206 266 Q180 296 156 328" fill="none" stroke="url(#queenSkin)" stroke-width="10" stroke-linecap="round"/>
+              <path d="M206 262 Q190 276 184 292" fill="none" stroke="#ffd8e5" stroke-width="14" stroke-linecap="round"/>
+
+              <!-- Neck & Sweetheart Bodice -->
+              <path d="M218 232 V258 H238 V232 Z" fill="url(#queenSkin)"/>
+              <path d="M202 284 Q206 254 231 254 Q256 254 260 284 Z" fill="url(#queenGown)"/>
+              <!-- Lace & Pearl Neckline -->
+              <path d="M209 258 Q232 272 254 258" fill="none" stroke="#fff2f7" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M217 248 Q230 258 242 248" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+              <circle cx="230" cy="255" r="3.5" fill="#ff6690" stroke="#fff3cf" stroke-width="1"/>
+
+              <!-- Right Arm (3/4 foreground, bends gently & extends toward Knight) -->
+              <g id="queen-right-arm">
+                <!-- Sheer Puffed Sleeve -->
+                <path d="M250 260 Q266 268 262 284 Q250 282 246 270 Z" fill="#ffd8e5"/>
+                <!-- Upper Arm + Bent Forearm -->
+                <path d="M254 268 Q272 294 282 314 Q295 322 308 320" fill="none" stroke="url(#queenSkin)" stroke-width="9.5" stroke-linecap="round"/>
+                <!-- Delicate Hand -->
+                <ellipse cx="310" cy="320" rx="6" ry="4.5" fill="url(#queenSkin)"/>
+              </g>
+
+              <!-- Queen Head (Graceful 3/4 Profile looking right at Knight) -->
+              <g id="queen-head">
+                <!-- Soft 3/4 Face Contour -->
+                <path d="M205 202 C205 174 252 174 256 204 C258 223 246 238 232 239 C216 239 205 224 205 202 Z" fill="url(#queenSkin)"/>
+                <!-- Side Hair Framing Temple + Soft Lock Over Left Shoulder -->
+                <path d="M202 204 Q202 168 232 168 Q254 168 256 194 Q242 180 225 186 Q212 194 210 220 Q204 236 198 258 Q192 228 202 204 Z" fill="url(#queenHairGrad)"/>
+                <!-- Pearl Drop Earring -->
+                <circle cx="209" cy="216" r="2.8" fill="#fff4e0"/>
+                <!-- Warm Serene Eyes & Lashes (looking right) -->
+                <path d="M225 202 Q231 207 237 202" fill="none" stroke="#422030" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M244 202 Q249 207 254 202" fill="none" stroke="#422030" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Subtle Nose, Rosy Cheek & Gentle Smile -->
+                <path d="M241 205 Q244 211 241 213" fill="none" stroke="#d49c82" stroke-width="1.6" stroke-linecap="round"/>
+                <ellipse cx="228" cy="212" rx="5.5" ry="3" fill="#eb7c94" opacity="0.45"/>
+                <ellipse cx="250" cy="212" rx="4" ry="2.5" fill="#eb7c94" opacity="0.4"/>
+                <path d="M234 220 Q241 225 247 220" fill="none" stroke="#b94c6a" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Delicate Jeweled Tiara -->
+                <path d="M206 177 L211 154 L222 166 L232 146 L242 166 L252 155 L254 177 Q230 182 206 177 Z" fill="url(#goldGrad)" stroke="#a36a19" stroke-width="1.3" stroke-linejoin="round"/>
+                <circle cx="232" cy="162" r="3.4" fill="#ff5d86"/>
+                <circle cx="218" cy="169" r="2" fill="#fff2f7"/>
+                <circle cx="245" cy="169" r="2" fill="#fff2f7"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- Front/Right Throne Armrest (partially tucked neatly beside gown) -->
+          <rect x="294" y="346" width="24" height="72" rx="8" fill="#6d1d41" stroke="url(#goldGrad)" stroke-width="2.4"/>
+        </g>
+
+        <!-- SHARED MOMENT GLOW & FLOATING HEART BETWEEN THEM -->
+        <circle id="moment-aura" cx="370" cy="316" r="78" fill="url(#roseAura)" opacity="0"/>
+        <g transform="translate(370, 274)">
+          <g id="moment-heart" opacity="0" filter="url(#glowFilter)">
+            <path d="M0 8 C-5 -5 -22 -3 -22 10 C-22 22 -5 30 0 38 C5 30 22 22 22 10 C22 -3 5 -5 0 8 Z" fill="#ff84a6"/>
+          </g>
+        </g>
+
+        <!-- HEROIC ARTICULATED KNIGHT (RIGGED FOR WALKING -> KNEELING) -->
+        <!-- Local origin x=0 is knight center, feet touch y=455 -->
+        <g id="knight-root" transform="translate(760, 0)">
+          <!-- Flowing Layered Crimson Cape -->
+          <g id="knight-cape">
+            <path d="M8 260 Q64 282 78 394 Q48 416 14 404 Q18 332 4 274 Z" fill="url(#capeGrad)"/>
+            <path d="M12 268 Q52 296 64 394" fill="none" stroke="#ff9db3" stroke-opacity="0.28" stroke-width="2.5"/>
+            <path d="M10 290 Q36 330 34 398" fill="none" stroke="#4d091d" stroke-opacity="0.45" stroke-width="3"/>
+          </g>
+
+          <!-- BACK LEG (Right side) -->
+          <g id="knight-leg-back">
+            <!-- Thigh -->
+            <path d="M-3 342 H15 L13 402 H-1 Z" fill="url(#armorDark)" stroke="#29384a" stroke-width="2"/>
+            <!-- Knee joint at (6, 400) -->
+            <g id="knight-back-knee">
+              <path d="M-2 394 Q6 388 14 394 L13 406 Q6 410 -1 406 Z" fill="#a2b8cc" stroke="#2f4156" stroke-width="1.8"/>
+              <!-- Tapered Shin Greave -->
+              <path d="M-1 403 H13 L11 444 H1 Z" fill="url(#armorDark)" stroke="#29384a" stroke-width="2"/>
+              <!-- Sleek Armored Sabaton Boot -->
+              <path d="M-10 442 H13 V454 H-17 Q-19 445 -10 442 Z" fill="#2c3d52" stroke="#7d95ab" stroke-width="1.5"/>
+            </g>
+          </g>
+
+          <!-- TORSO & UPPER BODY (pivots at hip 0, 345) -->
+          <g id="knight-torso">
+            <!-- Back Arm -->
+            <g id="knight-arm-back">
+              <path d="M7 272 Q22 302 18 332" fill="none" stroke="#536b84" stroke-width="12" stroke-linecap="round"/>
+              <circle cx="18" cy="334" r="6" fill="#3a4e63"/>
+            </g>
+
+            <!-- Armored Waist Faulds & Crimson Surcoat -->
+            <path d="M-16 336 H16 L20 364 Q0 374 -20 364 Z" fill="url(#capeGrad)" stroke="url(#goldGrad)" stroke-width="1.8"/>
+            <path d="M-19 332 H19 L21 346 Q0 352 -21 346 Z" fill="#41556c" stroke="url(#goldGrad)" stroke-width="1.8"/>
+            <rect x="-19" y="328" width="38" height="8" rx="3" fill="url(#goldGrad)"/>
+
+            <!-- Sculpted Steel Breastplate -->
+            <path d="M-21 262 Q0 252 21 262 L17 330 H-17 Z" fill="url(#armorGrad)" stroke="#3b5269" stroke-width="2.4"/>
+            <!-- Specular Chest Lines & Royal Gold Heart Emblem -->
+            <path d="M-11 268 L-6 322 M3 266 L5 322" stroke="#ffffff" stroke-opacity="0.48" stroke-width="3" stroke-linecap="round"/>
+            <path d="M-7 284 C-7 278 0 278 0 283 C0 278 7 278 7 284 C7 291 0 296 0 296 C0 296 -7 291 -7 284 Z" fill="url(#goldGrad)"/>
+
+            <!-- Chiseled Armet Helmet & Lush Plume (pivots at neck 0, 256) -->
+            <g id="knight-head">
+              <!-- Flowing Multi-Feather Plume -->
+              <g id="knight-plume">
+                <path d="M4 205 Q42 184 62 214 Q44 224 14 216 Z" fill="url(#capeGrad)"/>
+                <path d="M10 212 Q40 202 55 228 Q34 232 14 220 Z" fill="#b8244b"/>
+                <path d="M8 208 Q36 196 52 213" fill="none" stroke="#ffd885" stroke-width="2" opacity="0.75"/>
+              </g>
+              <!-- Helmet Shell -->
+              <path d="M-21 238 C-23 200 21 198 22 234 L18 258 H-15 Z" fill="url(#armorGrad)" stroke="#384e65" stroke-width="2.4"/>
+              <!-- Pointed Knight Visor (facing LEFT toward Queen) -->
+              <path d="M-24 229 L-4 223 L-4 237 L-20 242 Z" fill="#1b2636"/>
+              <path d="M-19 231 L-7 229" stroke="#ffd89e" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Gold Helmet Trim & Gorget Collar -->
+              <path d="M-11 206 Q2 198 13 207" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M-16 254 Q0 262 17 254" fill="none" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
+            <!-- FRONT ARM + GLOWING CRIMSON ROSE (pivots at shoulder -10, 272) -->
+            <g id="knight-arm-front">
+              <!-- Layered Pauldron (Shoulder Armor) -->
+              <path d="M-23 265 Q-10 250 3 266 L-3 284 H-21 Z" fill="url(#armorGrad)" stroke="#3b5269" stroke-width="2"/>
+              <path d="M-20 274 H-3" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Upper Arm -->
+              <path d="M-11 278 L-18 308" stroke="#a3bcd1" stroke-width="12" stroke-linecap="round"/>
+              <!-- Forearm & Gauntlet (pivots at elbow -18, 308) -->
+              <g id="knight-forearm">
+                <path d="M-18 308 L-34 332" stroke="#c3d7e8" stroke-width="10.5" stroke-linecap="round"/>
+                <!-- Gauntlet Hand -->
+                <circle cx="-36" cy="334" r="6.8" fill="#e1ecf5" stroke="#455d75" stroke-width="1.8"/>
+                <!-- Detailed Blooming Red Rose -->
+                <g id="knight-rose" transform="translate(-39, 332) rotate(-25)">
+                  <path d="M0 14 L0 -20" stroke="#47a365" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M0 2 Q-11 -2 -9 -9 Q-2 -7 0 2 Z" fill="#59bf7a"/>
+                  <path d="M0 -4 Q11 -8 9 -15 Q2 -13 0 -4 Z" fill="#59bf7a"/>
+                  <circle cx="0" cy="-24" r="10.5" fill="#e63761" filter="url(#glowFilter)"/>
+                  <path d="M-8 -24 Q0 -36 8 -24 Q0 -15 -8 -24 Z" fill="#ff7396"/>
+                  <path d="M-5 -25 Q0 -31 5 -25" fill="none" stroke="#ffe3ec" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- FRONT LEG (Left side, foreground) -->
+          <g id="knight-leg-front">
+            <!-- Thigh -->
+            <path d="M-15 342 H3 L1 402 H-13 Z" fill="url(#armorGrad)" stroke="#354a60" stroke-width="2.2"/>
+            <!-- Knee joint at (-6, 400) -->
+            <g id="knight-front-knee">
+              <path d="M-14 394 Q-6 387 2 394 L1 407 Q-6 411 -13 407 Z" fill="#e0ecf7" stroke="#354a60" stroke-width="2"/>
+              <circle cx="-6" cy="400" r="2.2" fill="url(#goldGrad)"/>
+              <!-- Tapered Shin Greave -->
+              <path d="M-13 403 H1 L-1 444 H-11 Z" fill="url(#armorGrad)" stroke="#354a60" stroke-width="2.2"/>
+              <!-- Sleek Armored Sabaton Boot -->
+              <path d="M-23 442 H2 V454 H-29 Q-31 445 -23 442 Z" fill="#3a4e66" stroke="#a2bdd4" stroke-width="1.8"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- Foreground Drifting Petals inside SVG -->
+        <g id="svg-petals" fill="#ff8fab" opacity="0.85"></g>
+      </svg>
+    </div>
+
+    <!-- Loading Typography & 10s Progress Bar -->
+    <div class="loading-ui">
+      <div class="royal-badge">Royal Dedication</div>
+      <h1 class="loading-title" id="loading-title">My Queen</h1>
+      <p class="loading-subtitle" id="loading-subtitle">Approaching Your Majesty…</p>
+
+      <div class="progress-wrap" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+          <div class="progress-shine"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="loading-percent">0%</span>
+          <span id="loading-timer">10s</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN EXPERIENCE (STARTS WITH "CLICK ME" ON FIRST PAGE) -->
+  <main id="main-experience" class="main-experience">
+    <!-- STAGE 1: "CLICK ME" ENVELOPE / ROYAL INVITATION -->
+    <section id="invite-stage" class="stage-card invite-stage" aria-label="Royal Invitation">
+      <div class="card-ornament" aria-hidden="true">✦ ♛ ✦</div>
+      <p class="eyebrow">A special message awaits</p>
+      <h1 class="serif-heading">For My Queen</h1>
+      <p class="soft-copy">I prepared a little world just for you. Tap below to open my heart.</p>
+
+      <div class="envelope-wrap" id="envelope-wrap">
+        <div class="envelope-glow"></div>
+        <button id="click-me-btn" class="btn-royal btn-click-me" type="button">
+          <span class="btn-seal" aria-hidden="true">💌</span>
+          <span>Click me</span>
+          <span class="btn-sparkle" aria-hidden="true">✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STAGE 2: YES / RUNAWAY NO CHOICES -->
+    <section id="choice-stage" class="stage-card choice-stage" hidden aria-label="Love question">
+      <div class="floating-crown" aria-hidden="true">👑</div>
+      <p class="eyebrow" id="question-eyebrow">One little question…</p>
+      <h1 class="serif-heading" id="question-title">Will you be mine, My Queen?</h1>
+      <p class="soft-copy" id="question-subtitle">
+        Every moment feels brighter with you in it. Be honest… can I keep loving you forever? ♡
+      </p>
+
+      <div class="choices-area" id="choices-area">
+        <button id="yes-btn" class="btn-royal btn-yes" type="button">
+          <span>Yes!</span>
+          <span aria-hidden="true">💖</span>
+        </button>
+        <button id="no-btn" class="btn-royal btn-no" type="button">
+          <span>No</span>
+          <span aria-hidden="true">🙈</span>
+        </button>
+      </div>
+
+      <p class="tease-hint" id="tease-hint" aria-live="polite"></p>
+    </section>
+
+    <!-- STAGE 3: YES CELEBRATION + HER PICTURES GALLERY -->
+    <section id="celebration-stage" class="celebration-stage" hidden aria-label="Celebration and gallery">
+      <div class="celebration-hero">
+        <div class="hero-emblem" aria-hidden="true">💐👑💖</div>
+        <p class="eyebrow">Officially My Queen</p>
+        <h1 class="serif-heading celebration-title" id="celebration-title">She said YES! ♡</h1>
+        <p class="soft-copy celebration-message" id="celebration-message">
+          Thank you for choosing me, My Queen. You are my favorite chapter, my calmest home, and the prettiest smile in my world.
+        </p>
+      </div>
+
+      <!-- Her Photo Gallery -->
+      <div class="gallery-section">
+        <div class="gallery-header">
+          <span class="gallery-tag">Captured Moments</span>
+          <h2 class="serif-subheading">The Prettiest Girl in My World</h2>
+        </div>
+        <div class="photo-grid" id="photo-grid"></div>
+      </div>
+
+      <!-- Heartfelt Love Note Below Photos -->
+      <article class="love-note-card" aria-label="Personal message">
+        <div class="love-note-ornament" aria-hidden="true">✦ 💌 ✦</div>
+        <p class="eyebrow">From My Heart to Yours</p>
+        <blockquote class="love-note-text" id="love-note-text">
+          I truly hope this goes well for the both of us, because I really do like you so damn much, My Queen—and my heart keeps whispering to me, hoping that we’re on the same page and feeling the same way.
+        </blockquote>
+        <p class="love-note-signature" id="love-note-signature">— Always yours, Your Knight ♡</p>
+      </article>
+
+      <!-- Final Chapter Prompt Below Love Note -->
+      <div class="finale-trigger-wrap">
+        <p class="finale-hint">One last surprise before we go…</p>
+        <button id="ending-click-btn" class="btn-royal btn-click-me" type="button">
+          <span aria-hidden="true">🐎</span>
+          <span>Click me</span>
+          <span aria-hidden="true">✨</span>
+        </button>
+      </div>
+
+      <footer class="love-footer">Made with pure devotion for My Queen ♡</footer>
+    </section>
+  </main>
+
+  <!-- 10-SECOND GRAND FINALE: KNIGHT & QUEEN RIDING INTO THE SUNSET -->
+  <section id="ending-screen" class="loading-screen ending-screen" hidden aria-label="Storybook ending">
+    <div class="loading-ambient" aria-hidden="true">
+      <div class="sunset-glow"></div>
+      <div class="floating-motes" id="ending-motes"></div>
+    </div>
+
+    <div class="royal-stage ending-stage">
+      <svg id="ending-svg" viewBox="0 0 1000 540" role="img" aria-label="The knight and his queen riding away together on a white horse into the sunset">
+        <defs>
+          <linearGradient id="sunsetSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#190b21"/>
+            <stop offset="35%" stop-color="#581d44"/>
+            <stop offset="72%" stop-color="#c44b71"/>
+            <stop offset="100%" stop-color="#ffca85"/>
+          </linearGradient>
+          <radialGradient id="sunsetSunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff8d6" stop-opacity="1"/>
+            <stop offset="28%" stop-color="#ffd082" stop-opacity="0.72"/>
+            <stop offset="65%" stop-color="#ff7ea5" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#ff7ea5" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5d2045"/>
+            <stop offset="100%" stop-color="#351129"/>
+          </linearGradient>
+          <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#411532"/>
+            <stop offset="100%" stop-color="#230a1b"/>
+          </linearGradient>
+          <linearGradient id="meadowGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2d0f24"/>
+            <stop offset="100%" stop-color="#160612"/>
+          </linearGradient>
+          <linearGradient id="pathGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#61334d"/>
+            <stop offset="60%" stop-color="#9e5a72"/>
+            <stop offset="100%" stop-color="#f7b281"/>
+          </linearGradient>
+          <linearGradient id="horseCoat" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="55%" stop-color="#f2ebf5"/>
+            <stop offset="100%" stop-color="#c7bad3"/>
+          </linearGradient>
+          <linearGradient id="horseShadowCoat" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#dcd1e6"/>
+            <stop offset="100%" stop-color="#a596b8"/>
+          </linearGradient>
+          <!-- Self-contained gradients for Ending SVG (independent of #royal-svg) -->
+          <linearGradient id="endGoldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff4cb"/>
+            <stop offset="45%" stop-color="#f4c566"/>
+            <stop offset="100%" stop-color="#b47822"/>
+          </linearGradient>
+          <linearGradient id="endCapeGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#eb4b6f"/>
+            <stop offset="55%" stop-color="#ad1e43"/>
+            <stop offset="100%" stop-color="#5d0e24"/>
+          </linearGradient>
+          <linearGradient id="endQueenGown" x1="0.1" y1="0" x2="0.9" y2="1">
+            <stop offset="0%" stop-color="#ffdce7"/>
+            <stop offset="40%" stop-color="#eb82a3"/>
+            <stop offset="100%" stop-color="#a12f58"/>
+          </linearGradient>
+          <linearGradient id="endQueenSkin" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fde0ce"/>
+            <stop offset="100%" stop-color="#efc0a6"/>
+          </linearGradient>
+          <linearGradient id="endQueenHair" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3c1b29"/>
+            <stop offset="100%" stop-color="#190912"/>
+          </linearGradient>
+          <linearGradient id="endArmorGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f6fbff"/>
+            <stop offset="42%" stop-color="#b4cadc"/>
+            <stop offset="100%" stop-color="#445b73"/>
+          </linearGradient>
+          <filter id="endSoftBlur" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="6"/>
+          </filter>
+          <filter id="endGlowFilter" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Sunset Sky -->
+        <rect width="1000" height="540" fill="url(#sunsetSky)" rx="24"/>
+
+        <!-- Twinkling Evening Stars -->
+        <g id="ending-stars" fill="#fff0c4">
+          <circle cx="180" cy="78" r="2.2" opacity="0.85"/>
+          <circle cx="310" cy="54" r="1.8" opacity="0.7"/>
+          <circle cx="445" cy="92" r="2.5" opacity="0.85"/>
+          <circle cx="600" cy="64" r="2" opacity="0.75"/>
+          <circle cx="725" cy="108" r="1.8" opacity="0.65"/>
+          <circle cx="885" cy="82" r="2.4" opacity="0.8"/>
+        </g>
+
+        <!-- Glowing Setting Sun on Horizon -->
+        <circle cx="790" cy="316" r="220" fill="url(#sunsetSunGlow)"/>
+        <circle cx="790" cy="316" r="54" fill="#fff5cf" opacity="0.92" filter="url(#endGlowFilter)"/>
+
+        <!-- Distant Fairytale Castle Silhouette (Left Hill) -->
+        <g fill="#2e1026" opacity="0.92">
+          <rect x="64" y="255" width="128" height="100"/>
+          <rect x="52" y="214" width="28" height="140"/>
+          <polygon points="48,214 66,174 84,214"/>
+          <rect x="108" y="190" width="38" height="165"/>
+          <polygon points="103,190 127,140 151,190"/>
+          <rect x="174" y="218" width="28" height="138"/>
+          <polygon points="170,218 188,180 206,218"/>
+          <!-- Glowing Castle Windows -->
+          <rect x="62" y="232" width="8" height="14" rx="4" fill="#ffd885" opacity="0.8"/>
+          <rect x="122" y="214" width="10" height="18" rx="5" fill="#ffd885" opacity="0.85"/>
+          <rect x="184" y="236" width="8" height="14" rx="4" fill="#ffd885" opacity="0.8"/>
+          <path d="M118 355 V325 Q127 314 136 325 V355 Z" fill="#ffb870" opacity="0.45"/>
+        </g>
+
+        <!-- Rolling Hills & Winding Golden Sunset Path -->
+        <path d="M0 356 Q220 315 460 342 T1000 326 V540 H0 Z" fill="url(#hillFar)"/>
+        <path d="M0 390 Q280 355 560 375 T1000 346 V540 H0 Z" fill="url(#hillMid)"/>
+        <path d="M0 426 Q320 400 630 396 T1000 364 V540 H0 Z" fill="url(#meadowGrad)"/>
+
+        <!-- Winding Road into the Horizon Sun (exact centerline: M -20 498 Q 380 438 790 344) -->
+        <path d="M-20 472 Q376 414 788 339 L793 349 Q384 462 -20 524 Z" fill="url(#pathGrad)" opacity="0.92"/>
+        <path d="M-20 472 Q376 414 788 339" fill="none" stroke="#ffd89c" stroke-opacity="0.45" stroke-width="2"/>
+        <path d="M-20 524 Q384 462 793 349" fill="none" stroke="#ffd89c" stroke-opacity="0.32" stroke-width="2"/>
+
+        <!-- RIDERS GROUP: Separate pos (x,y) and scale (around hooves 0,0) so horse stays locked onto the road -->
+        <g id="riders-pos" transform="translate(156.5, 469.9)">
+          <g id="riders-scale" transform="scale(1.22)">
+            <!-- Ground Shadow -->
+            <ellipse cx="-2" cy="4" rx="64" ry="8" fill="#12040d" opacity="0.55" filter="url(#endSoftBlur)"/>
+
+            <!-- Horse Back Legs (far side) -->
+            <g id="horse-leg-bl">
+              <path d="M-42 -66 L-50 -32 L-54 -2 L-47 0 L-41 -30 L-32 -64 Z" fill="url(#horseShadowCoat)"/>
+            </g>
+            <g id="horse-leg-fl">
+              <path d="M26 -68 L24 -32 L22 -2 L29 0 L32 -32 L36 -66 Z" fill="url(#horseShadowCoat)"/>
+            </g>
+
+            <!-- Horse Flowing Tail -->
+            <g id="horse-tail">
+              <path d="M-54 -92 Q-84 -92 -96 -58 Q-76 -60 -66 -76 Q-72 -54 -80 -40 Q-58 -52 -50 -82 Z" fill="#efe7f4"/>
+            </g>
+
+            <!-- Flowing Crimson Cape Behind Riders -->
+            <g id="end-knight-cape">
+              <path d="M-8 -126 Q-58 -122 -94 -84 Q-64 -78 -30 -94 Q-12 -106 -4 -116 Z" fill="url(#endCapeGrad)" opacity="0.95"/>
+            </g>
+
+            <!-- Horse Torso & Extended Royal Saddle for Two -->
+            <g id="horse-torso">
+              <path d="M-56 -84 Q-52 -106 -18 -102 Q16 -98 44 -100 Q56 -84 46 -66 Q14 -58 -28 -64 Q-58 -68 -56 -84 Z" fill="url(#horseCoat)" stroke="#b6a6c7" stroke-width="1.2"/>
+              <!-- Royal Crimson & Gold Saddle Blanket -->
+              <path d="M-38 -102 Q-4 -94 22 -102 L22 -68 Q-6 -60 -40 -68 Z" fill="url(#endCapeGrad)" stroke="url(#endGoldGrad)" stroke-width="1.8"/>
+              <!-- Twin Royal Saddle -->
+              <path d="M-34 -96 L-26 -108 H16 L20 -96 Z" fill="#5c2818" stroke="url(#endGoldGrad)" stroke-width="1.4"/>
+            </g>
+
+            <!-- Horse Front/Near Legs -->
+            <g id="horse-leg-br">
+              <path d="M-34 -66 L-34 -30 L-30 -2 L-23 0 L-26 -32 L-24 -64 Z" fill="url(#horseCoat)" stroke="#c3b4d4" stroke-width="1"/>
+            </g>
+            <g id="horse-leg-fr">
+              <path d="M32 -68 L40 -34 L46 -2 L53 0 L47 -36 L42 -68 Z" fill="url(#horseCoat)" stroke="#c3b4d4" stroke-width="1"/>
+            </g>
+
+            <!-- Horse Neck, Head & Flowing Mane -->
+            <g id="horse-head-group">
+              <g id="horse-mane">
+                <path d="M30 -98 Q20 -124 40 -144 Q34 -122 42 -102 Z" fill="#e5dbed"/>
+                <path d="M36 -116 Q22 -134 44 -148" fill="none" stroke="#fff9ff" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <path d="M26 -92 Q40 -132 56 -144 L66 -138 Q78 -128 80 -116 Q72 -110 62 -116 Q52 -102 46 -82 Z" fill="url(#horseCoat)" stroke="#c3b4d4" stroke-width="1.2"/>
+              <path d="M53 -142 L57 -154 L62 -141 Z" fill="#ffffff"/>
+              <circle cx="63" cy="-130" r="1.8" fill="#3a2438"/>
+              <path d="M58 -136 L73 -122 M68 -114 Q74 -120 77 -124" fill="none" stroke="url(#endGoldGrad)" stroke-width="1.8"/>
+            </g>
+
+            <!-- KNIGHT SEATED IN FRONT ON SADDLE -->
+            <g id="end-knight">
+              <!-- Knight Armored Leg Seated in Stirrup -->
+              <path d="M8 -102 L20 -82 L14 -60 L22 -58 L30 -84 L18 -104 Z" fill="url(#endArmorGrad)" stroke="#384e65" stroke-width="1.4"/>
+              <path d="M12 -60 H24 L26 -55 H10 Z" fill="#35485e"/>
+              <!-- Knight Torso & Pauldron -->
+              <path d="M4 -142 Q16 -146 26 -136 L22 -98 H2 Z" fill="url(#endArmorGrad)" stroke="#3b5269" stroke-width="1.6"/>
+              <path d="M12 -140 Q22 -144 28 -134 L25 -124 H13 Z" fill="url(#endArmorGrad)" stroke="#3b5269" stroke-width="1.4"/>
+              <path d="M3 -104 H22" stroke="url(#endGoldGrad)" stroke-width="3"/>
+              <!-- Compact Knight Plume -->
+              <g id="end-knight-plume">
+                <path d="M12 -166 Q2 -182 -6 -166 Q4 -160 10 -160 Z" fill="url(#endCapeGrad)"/>
+              </g>
+              <!-- Knight Helmet -->
+              <path d="M6 -152 C6 -168 26 -168 26 -152 L24 -140 H8 Z" fill="url(#endArmorGrad)" stroke="#384e65" stroke-width="1.6"/>
+              <path d="M16 -156 L27 -154 L26 -148 L16 -149 Z" fill="#1b2636"/>
+              <path d="M10 -164 Q18 -169 23 -163" fill="none" stroke="url(#endGoldGrad)" stroke-width="2.5"/>
+              <!-- Knight Front Arm Holding Golden Reins -->
+              <path d="M18 -130 Q36 -125 50 -126" fill="none" stroke="#b8cde0" stroke-width="6" stroke-linecap="round"/>
+              <path d="M50 -126 L73 -122" stroke="url(#endGoldGrad)" stroke-width="1.8"/>
+            </g>
+
+            <!-- QUEEN CLEARLY SEATED ON SADDLE RIGHT BEHIND KNIGHT, HOLDING HIS HAND -->
+            <g id="end-queen">
+              <!-- Flowing Hair Behind Her in Sunset Breeze -->
+              <g id="end-queen-hair">
+                <path d="M-24 -152 Q-56 -148 -66 -116 Q-44 -112 -24 -132 Z" fill="url(#endQueenHair)"/>
+              </g>
+              <!-- Queen's Flowing Pearl-Pink Gown Draped Clearly Over Horse Saddle -->
+              <path d="M-34 -102 Q-16 -104 -2 -60 Q-26 -48 -50 -64 Q-48 -86 -34 -102 Z" fill="url(#endQueenGown)" stroke="#ffd6e6" stroke-width="1.3"/>
+              <path d="M-48 -65 Q-26 -52 -3 -61" fill="none" stroke="url(#endGoldGrad)" stroke-width="2.4"/>
+              <!-- Queen's Bodice -->
+              <path d="M-29 -138 Q-18 -144 -7 -134 L-11 -100 H-30 Z" fill="url(#endQueenGown)" stroke="#ffd6e6" stroke-width="1.2"/>
+              <path d="M-28 -133 Q-18 -126 -8 -133" fill="none" stroke="url(#endGoldGrad)" stroke-width="2"/>
+              <!-- Queen's Face & Crown -->
+              <circle cx="-19" cy="-150" r="11.5" fill="url(#endQueenSkin)"/>
+              <path d="M-30 -152 Q-22 -166 -8 -152 Q-18 -155 -30 -152 Z" fill="url(#endQueenHair)"/>
+              <path d="M-15 -150 Q-12 -147 -10 -150" fill="none" stroke="#422030" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="-13" cy="-146" r="2.2" fill="#eb7c94" opacity="0.55"/>
+              <!-- Sparkly Golden Crown -->
+              <path d="M-28 -159 L-25 -172 L-19 -164 L-13 -172 L-10 -159 Z" fill="url(#endGoldGrad)" stroke="#a36a19" stroke-width="1"/>
+              <circle cx="-19" cy="-163" r="2.2" fill="#ff5d86"/>
+              <!-- Queen's Arm Reaching Forward Holding Knight's Hand -->
+              <path d="M-14 -128 Q0 -119 12 -123" fill="none" stroke="url(#endQueenSkin)" stroke-width="5.5" stroke-linecap="round"/>
+              <circle cx="13" cy="-123" r="4.5" fill="#ff9ebb" opacity="0.92" filter="url(#endGlowFilter)"/>
+            </g>
+
+            <!-- Little Glowing Heart Above the Couple -->
+            <g id="end-couple-heart" transform="translate(-2, -184)">
+              <path d="M0 5 C-3 -3 -13 -2 -13 6 C-13 13 -3 18 0 22 C3 18 13 13 13 6 C13 -2 3 -3 0 5 Z" fill="#ff84a6" filter="url(#endGlowFilter)"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- Foreground Silhouette Meadow Grass & Drifting Sunset Petals -->
+        <g id="ending-petals" fill="#ffb3c6" opacity="0.85"></g>
+      </svg>
+
+      <!-- Post-10s Storybook Finale Card Overlay -->
+      <div id="ending-finale-card" class="ending-finale-card" hidden>
+        <div class="card-ornament" aria-hidden="true">✦ ♛ ✦</div>
+        <p class="eyebrow" style="color: #ffd98e;">Happily Ever After</p>
+        <h2 class="serif-heading" style="color: #fff6f8;">Our Forever Begins Now ♡</h2>
+        <p class="soft-copy" style="color: rgba(255, 226, 236, 0.88);">
+          Thank you for saying YES, My Queen. No matter where the road leads, I’ll always ride right beside you.
+        </p>
+      </div>
+    </div>
+
+    <!-- Ending 10s Progress UI -->
+    <div class="loading-ui" id="ending-ui">
+      <div class="royal-badge">Final Chapter</div>
+      <h1 class="loading-title" id="ending-title">Together Forever</h1>
+      <p class="loading-subtitle" id="ending-subtitle">Riding into a new chapter together…</p>
+
+      <div class="progress-wrap" id="ending-progress-wrap" role="progressbar" aria-label="Ending progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-track">
+          <div class="progress-fill" id="ending-progress-fill"></div>
+          <div class="progress-shine"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="ending-percent">0%</span>
+          <span id="ending-timer">10s</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo preview">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close preview">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- GSAP 3 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
